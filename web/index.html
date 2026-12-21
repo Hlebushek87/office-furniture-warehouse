@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Склад мебели</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="Склад мебели, обзор"><span class="brand-mark" data-icon="warehouse"></span><span>Склад мебели<small>Оптовый учёт</small></span></a>
+    <nav aria-label="Разделы">
+      <a href="#overview" data-page="overview"><span data-icon="overview"></span>Обзор</a>
+      <a href="#stock" data-page="stock"><span data-icon="box"></span>Остатки</a>
+      <a href="#orders" data-page="orders"><span data-icon="orders"></span>Заказы</a>
+      <a href="#report" data-page="report"><span data-icon="report"></span>Низкие остатки</a>
+    </nav>
+    <div class="sidebar-footer"><span class="online-dot"></span><span id="database-mode">Подключение к складу</span></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><span class="breadcrumb">Склад <span aria-hidden="true">/</span> <strong id="breadcrumb">Обзор</strong></span></header>
+    <div class="workspace">
+      <header class="heading">
+        <div><h1 id="page-title">Обзор склада</h1><p id="page-description">Остатки, резервы и движение офисной мебели.</p></div>
+        <div class="actions">
+          <button class="button button-outline" id="open-receipt" type="button"><span data-icon="down"></span>Принять товар</button>
+          <button class="button button-primary" id="open-order" type="button"><span data-icon="plus"></span>Новый заказ</button>
+        </div>
+      </header>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <div id="view" aria-busy="true"><div class="panel empty">Загрузка данных склада…</div></div>
+    </div>
+  </main>
+
+  <dialog id="receipt-dialog" aria-labelledby="receipt-title">
+    <form id="receipt-form">
+      <div class="dialog-heading"><div><h2 id="receipt-title">Поступление товара</h2><p>Укажите товар и поставщика.</p></div><button class="icon-button close-dialog" type="button" aria-label="Закрыть"><span data-icon="close"></span></button></div>
+      <label>Товар<select name="product_id" required></select></label>
+      <label>Поставщик<select name="supplier_id" required></select></label>
+      <label>Количество, шт.<input name="quantity" type="number" min="1" max="2147483647" value="1" required></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-outline close-dialog">Отмена</button><button type="submit" class="button button-primary">Зарегистрировать приход</button></div>
+    </form>
+  </dialog>
+  <dialog id="order-dialog" aria-labelledby="order-title">
+    <form id="order-form">
+      <div class="dialog-heading"><div><h2 id="order-title">Новый заказ</h2><p>Резервирование выполняется после создания черновика.</p></div><button class="icon-button close-dialog" type="button" aria-label="Закрыть"><span data-icon="close"></span></button></div>
+      <label>Клиент<select name="customer_id" required></select></label>
+      <div id="order-lines"></div>
+      <button type="button" class="button button-outline" id="add-line"><span data-icon="plus"></span>Добавить позицию</button>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-outline close-dialog">Отмена</button><button type="submit" class="button button-primary">Создать черновик</button></div>
+    </form>
+  </dialog>
+
+  <template id="line-template">
+    <div class="order-line">
+      <label>Товар<select name="product_id" required></select></label>
+      <label>Штук<input name="quantity" type="number" min="1" max="2147483647" value="1" required></label>
+      <button class="icon-button remove-line" type="button" aria-label="Удалить позицию"><span data-icon="close"></span></button>
+    </div>
+  </template>
+</body>
+</html>
